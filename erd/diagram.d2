@@ -1,0 +1,109 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+title: |md 
+    # Election Database E-R Diagram
+| {near: top-center}
+
+classes: {
+  entity: {
+    style.fill: transparent
+    style.stroke-width: 2
+    label: ''
+    grid-rows: 2 
+    grid-columns: 1 
+    grid-gap: 0 
+  }
+  header: {
+    style.fill: '#34aeeb'
+    style.font-color: '#ffffff'
+    style.bold: true
+    style.stroke-width: 2
+    height: 50
+  }
+  attributes: {
+    style.fill: '#ffffff'
+    style.stroke-width: 2
+  }
+  relation: {
+    shape: diamond
+    width: 120
+    height: 75
+  }
+  rel_attr: {
+      shape: oval 
+      width: 130 
+      style.fill: '#faa5ba'
+  }
+}
+
+# Dashed lines for relation attributes
+(** -- **)[*]: {
+    &dst.class: rel_attr 
+    style.stroke-dash: 3
+}
+
+# Entities
+candidate: {
+   class: entity
+   header: Candidate {class: header}
+   attr: name\nparty\nage\nsex{class: attributes}
+}
+county: {
+    class: entity
+    header: County {class: header} 
+    attr: county name\nstate{class: attributes}
+}
+party: {
+    class: entity
+    header: Party {class: header}
+    attr: party name{class: attributes}
+}
+election: {
+    class: entity
+    header: Election {class: header}
+    attr: year\noffice\nnational winner{class: attributes}
+}
+state: {
+    class: entity
+    header: State {class: header}
+    attr: state name{class: attributes}
+}
+
+# Relations 
+contains: {class: relation}
+borders: {class: relation}
+belongs_to: {class: relation; label: belongs to}
+county_votes_for: {class: relation; label: votes for}
+state_votes_for: {class: relation; label: votes for}
+runs_in: {class: relation; label: runs in}
+won_by: {class: relation; label: won by}
+
+# Relation attributes
+won_by_attr: total votes\nvote percentage {class: rel_attr}
+county_votes_for_attr: cand. votes{class: rel_attr}
+state_votes_for_attr: cand. votes{class: rel_attr}
+
+
+# Connections (original structure)
+state -- contains -- county 
+county -- borders -- county 
+candidate -- belongs_to -- party 
+candidate -- runs_in -- election 
+county -- county_votes_for -- candidate
+election -- county_votes_for 
+state -- state_votes_for -- candidate
+election -- state_votes_for 
+election -- won_by -- candidate
+won_by -- won_by_attr
+county_votes_for -- county_votes_for_attr 
+state_votes_for -- state_votes_for_attr 
+
+
+# Relations
+
