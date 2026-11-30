@@ -106,4 +106,27 @@ state_votes_for -- state_votes_for_attr
 
 
 # Relations
+(state -- contains)[0].source-arrowhead.label: "1"
+(contains -- county)[0].target-arrowhead.label: "1"
+
+(county -- borders)[0].source-arrowhead.label: "1..*"
+(borders -- county)[0].target-arrowhead.label: "1..*"
+
+(candidate -- belongs_to)[0].source-arrowhead.label: "1"
+(belongs_to -- party)[0].target-arrowhead.label: "1..*"
+
+(candidate -- runs_in)[0].source-arrowhead.label: "1..*"
+(runs_in -- election)[0].target-arrowhead.label: "1..*"
+
+(county -- county_votes_for)[0].source-arrowhead.label: "1..*"
+(county_votes_for -- candidate)[0].target-arrowhead.label: "1..*"
+(election -- county_votes_for)[0].source-arrowhead.label: "1"
+
+(state -- state_votes_for)[0].source-arrowhead.label: "0..*"
+(state_votes_for -- candidate)[0].target-arrowhead.label: "1..*"
+(election -- state_votes_for)[0].source-arrowhead.label: "1"
+
+(election -- won_by)[0].source-arrowhead.label: "1"
+(won_by -- candidate)[0].target-arrowhead.label: "1"
+
 
