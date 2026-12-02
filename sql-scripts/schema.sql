@@ -38,7 +38,7 @@ create table election (
     id integer not null, 
     year integer not null, 
     office varchar(50) not null, 
-    national_winner varchar(100) not null,
+    national_winner integer not null,
     primary key (id),
     foreign key (national_winner) references candidate(id)
 );
@@ -71,13 +71,16 @@ create table election_winner (
     election_id integer not null, 
     candidate_id integer not null, 
     national_total_votes integer not null,
-    national_vote_percentage numeric(5,2) not null,
+    national_vote_percentage numeric(6,3) not null,
+    electoral_votes integer not null,
+    electoral_votes_percentage numeric(6,3),
     primary key (election_id),
     foreign key (election_id) references election(id),
     foreign key (candidate_id) references candidate(id)
 );
 
--- Allows candidate to change party
+-- Allows candidate to change party 
+-- TODO: Add election data, ternary relation
 create table runs_as (
     candidate_id integer not null,
     party_id integer not null,

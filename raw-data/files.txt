@@ -1,0 +1,14 @@
+./oh-data/20081104__oh__general.csv,Ohio
+./oh-data/20121106__oh__general__president.csv,Ohio
+./oh-data/20161108__oh__general.csv,Ohio
+./oh-data/20201103__oh__general__county.csv,Ohio
+./pa-data/20041102__pa__general__county.csv,Pennsylvania
+./pa-data/20081104__pa__general__county.csv,Pennsylvania
+./pa-data/20121102__pa__general__county.csv,Pennsylvania
+./pa-data/20161108__pa__general_county.csv,Pennsylvania
+./pa-data/20201103__pa__general__county.csv,Pennsylvania
+./pa-data/20241105__pa__general__precinct.csv,Pennsylvania
+./wv-data/20041102__wv__general__president.csv,West Virginia
+./wv-data/20161108__wv__general__county.csv,West Virginia
+./wv-data/20201103__wv__general__county.csv,West Virginia
+./wv-data/20241105__wv__general__county.csv,West Virginia
