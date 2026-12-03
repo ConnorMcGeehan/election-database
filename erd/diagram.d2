@@ -52,7 +52,7 @@ classes: {
 candidate: {
    class: entity
    header: Candidate {class: header}
-   attr: name\nparty\nage\nsex{class: attributes}
+   attr: name\nparty{class: attributes}
 }
 county: {
     class: entity
@@ -72,7 +72,17 @@ election: {
 state: {
     class: entity
     header: State {class: header}
-    attr: state name{class: attributes}
+    attr: state name\nstate abbreviation{class: attributes}
+}
+state_gis: {
+    class: entity
+    header: State GIS {class: header}
+    attr: state name\ngis data{class: attributes}
+}
+county_gis: {
+    class: entity
+    header: County GIS {class: header} 
+    attr: county name\nstate\ngis data{class: attributes}
 }
 
 # Relations 
@@ -80,37 +90,42 @@ contains: {class: relation}
 borders: {class: relation}
 belongs_to: {class: relation; label: belongs to}
 county_votes_for: {class: relation; label: votes for}
-state_votes_for: {class: relation; label: votes for}
 runs_in: {class: relation; label: runs in}
 won_by: {class: relation; label: won by}
+state_has_borders: {class: relation; label: has borders}
+county_has_borders: {class: relation; label: has borders}
 
 # Relation attributes
 won_by_attr: total votes\nvote percentage {class: rel_attr}
 county_votes_for_attr: cand. votes{class: rel_attr}
-state_votes_for_attr: cand. votes{class: rel_attr}
 
 
 # Connections (original structure)
 state -- contains -- county 
+state -- state_has_borders -- state_gis
 county -- borders -- county 
+county -- county_has_borders -- county_gis
 candidate -- belongs_to -- party 
 candidate -- runs_in -- election 
 county -- county_votes_for -- candidate
 election -- county_votes_for 
-state -- state_votes_for -- candidate
-election -- state_votes_for 
 election -- won_by -- candidate
 won_by -- won_by_attr
 county_votes_for -- county_votes_for_attr 
-state_votes_for -- state_votes_for_attr 
 
 
 # Relations
 (state -- contains)[0].source-arrowhead.label: "1"
-(contains -- county)[0].target-arrowhead.label: "1"
+(contains -- county)[0].target-arrowhead.label: "1..*"
+
+(state -- state_has_borders)[0].source-arrowhead.label: "1"
+(state_has_borders -- state_gis)[0].target-arrowhead.label: "1..*"
 
 (county -- borders)[0].source-arrowhead.label: "1..*"
 (borders -- county)[0].target-arrowhead.label: "1..*"
+
+(county -- county_has_borders)[0].source-arrowhead.label: "1"
+(county_has_borders -- county_gis)[0].target-arrowhead.label: "1..*"
 
 (candidate -- belongs_to)[0].source-arrowhead.label: "1"
 (belongs_to -- party)[0].target-arrowhead.label: "1..*"
@@ -121,10 +136,6 @@ state_votes_for -- state_votes_for_attr
 (county -- county_votes_for)[0].source-arrowhead.label: "1..*"
 (county_votes_for -- candidate)[0].target-arrowhead.label: "1..*"
 (election -- county_votes_for)[0].source-arrowhead.label: "1"
-
-(state -- state_votes_for)[0].source-arrowhead.label: "0..*"
-(state_votes_for -- candidate)[0].target-arrowhead.label: "1..*"
-(election -- state_votes_for)[0].source-arrowhead.label: "1"
 
 (election -- won_by)[0].source-arrowhead.label: "1"
 (won_by -- candidate)[0].target-arrowhead.label: "1"
