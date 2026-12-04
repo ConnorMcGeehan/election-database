@@ -52,37 +52,37 @@ classes: {
 candidate: {
    class: entity
    header: Candidate {class: header}
-   attr: name\nparty{class: attributes}
+   attr: id\nname{class: attributes}
 }
 county: {
     class: entity
     header: County {class: header} 
-    attr: county name\nstate{class: attributes}
+    attr: id\nname\nstate_id{class: attributes}
 }
 party: {
     class: entity
     header: Party {class: header}
-    attr: party name{class: attributes}
+    attr: id\nname{class: attributes}
 }
 election: {
     class: entity
     header: Election {class: header}
-    attr: year\noffice\nnational winner{class: attributes}
+    attr: id\ndate\noffice{class: attributes}
 }
 state: {
     class: entity
     header: State {class: header}
-    attr: state name\nstate abbreviation{class: attributes}
+    attr: id\nname\nusps{class: attributes}
 }
 state_gis: {
     class: entity
     header: State GIS {class: header}
-    attr: state name\ngis data{class: attributes}
+    attr: id\nname{class: attributes}
 }
 county_gis: {
     class: entity
     header: County GIS {class: header} 
-    attr: county name\nstate\ngis data{class: attributes}
+    attr: id\nname\ngis data{class: attributes}
 }
 
 # Relations 
