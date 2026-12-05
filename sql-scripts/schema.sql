@@ -5,18 +5,17 @@
 create schema if not exists election_data;
 set search_path to election_data;
 
-drop table if exists election_data.candidate;
-drop table if exists election_data.state;
-drop table if exists election_data.county;
-drop table if exists election_data.election;
-drop table if exists election_data.party;
-drop table if exists election_data.county_gis;
-drop table if exists election_data.electorate_votes_for;
-drop table if exists election_data.runs_as_potus;
-drop table if exists election_data.votes_for;
-drop table if exists election_data.runs_as;
-drop table if exists election_data.won_by;
-drop table if exists election_data.won_by_potus;
+drop table if exists election_data.candidate cascade;
+drop table if exists election_data.state cascade;
+drop table if exists election_data.county cascade;
+drop table if exists election_data.election cascade;
+drop table if exists election_data.party cascade;
+drop table if exists election_data.county_gis cascade;
+drop table if exists election_data.electorate_votes_for cascade;
+drop table if exists election_data.runs_as_potus cascade;
+drop table if exists election_data.votes_for cascade;
+drop table if exists election_data.runs_as cascade;
+drop table if exists election_data.won_by cascade;
 
 -- Single entity tables
 create table candidate (
@@ -53,7 +52,7 @@ create table election (
 
 create table party (
     id integer not null,
-    name varchar(50) not null 
+    name varchar(50) not null,
     primary key (id)
 );
 
@@ -87,7 +86,7 @@ create table runs_as_potus (
     primary key (president_id, election_id),
     foreign key (president_id) references candidate(id),
     foreign key (vp_id) references candidate(id),
-    foreign key (election_id) references election(id)
+    foreign key (election_id) references election(id),
     foreign key (party_id) references party(id)
 );
 
@@ -98,7 +97,7 @@ create table votes_for (
     num_votes integer not null,
     primary key (county_id, election_id, candidate_id),
     foreign key (candidate_id) references candidate(id),
-    foreign key (election_id) references election(id)
+    foreign key (election_id) references election(id),
     foreign key (county_id) references county(id)
 );
 
@@ -118,13 +117,5 @@ create table won_by (
     candidate_id integer not null,
     primary key (election_id, candidate_id),
     foreign key (candidate_id) references candidate(id), 
-    foreign key (election_id) references election(id)
-);
-
-create table won_by_potus (
-    election_id integer not null,
-    president_id integer not null,
-    primary key (election_id, president_id),
-    foreign key (president_id) references candidate(id), 
     foreign key (election_id) references election(id)
 );
