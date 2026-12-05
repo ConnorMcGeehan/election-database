@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2012,Adams,President,REP,romney,26767
 Pennsylvania,2012,Adams,President,DEM,obama,15091
 Pennsylvania,2012,Adams,President,GRN,stein,162

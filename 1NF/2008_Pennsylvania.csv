@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2008,Adams,President,DEM,obama,17633
 Pennsylvania,2008,Adams,President,REP,mccain,26349
 Pennsylvania,2008,Adams,President,IND,nader,355

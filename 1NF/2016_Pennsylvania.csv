@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2016,Adams,President,DEM,clinton,14219
 Pennsylvania,2016,Adams,President,REP,trump,31423
 Pennsylvania,2016,Adams,President,CNST,castle,191

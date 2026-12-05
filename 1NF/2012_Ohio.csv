@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Ohio,2012,Adams,President,Socialist,alexander,8
 Ohio,2012,Adams,President,,daniels,0
 Ohio,2012,Adams,President,Independent,duncan,55

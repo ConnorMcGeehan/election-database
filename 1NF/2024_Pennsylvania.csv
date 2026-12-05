@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2024,Cumberland,President,DEM,harris,555
 Pennsylvania,2024,Cumberland,President,REP,trump,344
 Pennsylvania,2024,Cumberland,President,LIB,oliver,6

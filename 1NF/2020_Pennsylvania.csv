@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2020,Clinton,President,DEM,biden,5502
 Pennsylvania,2020,Clinton,President,REP,trump,11902
 Pennsylvania,2020,Clinton,President,LIB,jorgensen,221

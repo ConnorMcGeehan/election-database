@@ -1,4 +1,4 @@
-state,county,office,party,candidate,votes
+state,year,county,office,party,candidate,votes
 Pennsylvania,2004,Adams,President,DEM,kerry,13764
 Pennsylvania,2004,Adams,President,REP,bush,28247
 Pennsylvania,2004,Adams,President,LIB,badnarik,95
