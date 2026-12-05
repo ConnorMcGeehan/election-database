@@ -119,6 +119,8 @@ electorates_vote_for -- electorates_vote_for_attr
 (electorates_vote_for -- candidate)[0].target-arrowhead.label: "1..*"
 
 (county -- votes_for)[0].source-arrowhead.label: "0..*"
+(election--votes_for)[0].source-arrowhead.label: "1..*"
+(votes_for--candidate)[0].target-arrowhead.label: "0..*"
 (county -- county_has_shape)[0].source-arrowhead.label: "1"
 (county_has_shape -- county_gis)[0].target-arrowhead.label: "1..*"
 
