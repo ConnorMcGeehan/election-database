@@ -52,7 +52,7 @@ classes: {
 candidate: {
    class: entity
    header: Candidate {class: header}
-   attr: id\nname{class: attributes}
+   attr: id\nbirth_date\nfirst_name\nmiddle_name\nlast_name\nsuffix{class: attributes}
 }
 county: {
     class: entity
@@ -74,70 +74,70 @@ state: {
     header: State {class: header}
     attr: id\nname\nusps{class: attributes}
 }
-state_gis: {
-    class: entity
-    header: State GIS {class: header}
-    attr: id\nname{class: attributes}
-}
 county_gis: {
     class: entity
     header: County GIS {class: header} 
-    attr: id\nname\ngis data{class: attributes}
+    attr: county_id\nyear\nland_area\nwater_area\n...{class: attributes}
 }
 
 # Relations 
 contains: {class: relation}
-borders: {class: relation}
-belongs_to: {class: relation; label: belongs to}
-county_votes_for: {class: relation; label: votes for}
-runs_in: {class: relation; label: runs in}
+runs_as_potus: {class: relation; label: runs as POTUS}
+votes_for: {class: relation; label: votes for}
+runs_as: {class: relation; label: runs as}
+county_has_shape: {class: relation; label: has shape}
 won_by: {class: relation; label: won by}
-state_has_borders: {class: relation; label: has borders}
-county_has_borders: {class: relation; label: has borders}
+potus_won_by: {class: relation; label: potus won by}
+electorates_vote_for: {class:relation; label: electorates\nvote for}
 
 # Relation attributes
-won_by_attr: total votes\nvote percentage {class: rel_attr}
-county_votes_for_attr: cand. votes{class: rel_attr}
-
+votes_for_attr: num_votes{class: rel_attr}
+contains_attr: start_date\nend_date{class: rel_attr}
+electorates_vote_for_attr: num_votes{class: rel_attr} 
 
 # Connections (original structure)
-state -- contains -- county 
-state -- state_has_borders -- state_gis
-county -- borders -- county 
-county -- county_has_borders -- county_gis
-candidate -- belongs_to -- party 
-candidate -- runs_in -- election 
-county -- county_votes_for -- candidate
-election -- county_votes_for 
+state -- contains -- county
+state -- electorates_vote_for -- candidate
+county -- county_has_shape -- county_gis
+runs_as -- party 
+candidate -- runs_as -- election
+runs_as_potus -- party
+runs_as_potus -- candidate
+candidate -- runs_as_potus -- election
+county -- votes_for -- candidate
+election -- votes_for
 election -- won_by -- candidate
-won_by -- won_by_attr
-county_votes_for -- county_votes_for_attr 
+election -- potus_won_by
+candidate -- potus_won_by
+votes_for -- votes_for_attr
+contains -- contains_attr
+electorates_vote_for -- electorates_vote_for_attr
 
 
 # Relations
 (state -- contains)[0].source-arrowhead.label: "1"
 (contains -- county)[0].target-arrowhead.label: "1..*"
 
-(state -- state_has_borders)[0].source-arrowhead.label: "1"
-(state_has_borders -- state_gis)[0].target-arrowhead.label: "1..*"
+(state -- electorates_vote_for)[0].source-arrowhead.label: "0..*"
+(electorates_vote_for -- candidate)[0].target-arrowhead.label: "1..*"
 
-(county -- borders)[0].source-arrowhead.label: "1..*"
-(borders -- county)[0].target-arrowhead.label: "1..*"
+(county -- votes_for)[0].source-arrowhead.label: "0..*"
+(county -- county_has_shape)[0].source-arrowhead.label: "1"
+(county_has_shape -- county_gis)[0].target-arrowhead.label: "1..*"
 
-(county -- county_has_borders)[0].source-arrowhead.label: "1"
-(county_has_borders -- county_gis)[0].target-arrowhead.label: "1..*"
+(candidate -- runs_as)[0].source-arrowhead.label: "1..*"
+(runs_as -- election)[0].target-arrowhead.label: "1..*"
+(runs_as -- party)[0].target-arrowhead.label: "1..*"
 
-(candidate -- belongs_to)[0].source-arrowhead.label: "1"
-(belongs_to -- party)[0].target-arrowhead.label: "1..*"
+(candidate -- runs_as_potus)[0].source-arrowhead.label: "1..*"
+(runs_as_potus -- candidate)[0].target-arrowhead.label: "1..*"
+(runs_as_potus -- election)[0].target-arrowhead.label: "1..*"
+(runs_as_potus -- party)[0].target-arrowhead.label: "1..*"
 
-(candidate -- runs_in)[0].source-arrowhead.label: "1..*"
-(runs_in -- election)[0].target-arrowhead.label: "1..*"
-
-(county -- county_votes_for)[0].source-arrowhead.label: "1..*"
-(county_votes_for -- candidate)[0].target-arrowhead.label: "1..*"
-(election -- county_votes_for)[0].source-arrowhead.label: "1"
-
-(election -- won_by)[0].source-arrowhead.label: "1"
+(election -- won_by)[0].source-arrowhead.label: "0..*"
 (won_by -- candidate)[0].target-arrowhead.label: "1"
+
+(election -- potus_won_by)[0].source-arrowhead.label: "0..*"
+(candidate -- potus_won_by)[0].source-arrowhead.label: "1"
 
 
