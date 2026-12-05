@@ -21,7 +21,7 @@ drop table if exists election_data.won_by cascade;
 create table candidate (
     id integer not null,
     birth_date date,
-    first_name varchar(30) not null,
+    first_name varchar(30),
     middle_name varchar(30),
     last_name varchar(30) not null,
     suffix varchar(5),
@@ -80,7 +80,7 @@ create table electorate_votes_for (
 
 create table runs_as_potus (
     president_id integer not null,
-    vp_id integer not null,
+    vp_id integer,
     election_id integer not null,
     party_id integer not null,
     primary key (president_id, election_id),
