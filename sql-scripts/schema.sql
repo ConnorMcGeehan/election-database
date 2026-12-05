@@ -16,7 +16,6 @@ drop table if exists election_data.runs_as_potus cascade;
 drop table if exists election_data.votes_for cascade;
 drop table if exists election_data.runs_as cascade;
 drop table if exists election_data.won_by cascade;
-drop table if exists election_data.won_by_potus cascade;
 
 -- Single entity tables
 create table candidate (
@@ -118,13 +117,5 @@ create table won_by (
     candidate_id integer not null,
     primary key (election_id, candidate_id),
     foreign key (candidate_id) references candidate(id), 
-    foreign key (election_id) references election(id)
-);
-
-create table won_by_potus (
-    election_id integer not null,
-    president_id integer not null,
-    primary key (election_id, president_id),
-    foreign key (president_id) references candidate(id), 
     foreign key (election_id) references election(id)
 );
