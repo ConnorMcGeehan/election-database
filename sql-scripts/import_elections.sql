@@ -38,8 +38,8 @@ create temp table stg5 (state text, year text, county text,
 \copy stg_state from '1NF/state.csv' with (format csv, header true)
 
 -- 7-column files (with header row)
-\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2004-ohio.csv' with (format csv, header true)
-update stg7 set src = '2004-ohio.csv' where src is null;
+\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2004_ohio.csv' with (format csv, header true)
+update stg7 set src = '2004_ohio.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2004_Pennsylvania.csv' with (format csv, header true)
 update stg7 set src = '2004_Pennsylvania.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2004_West_Virginia.csv' with (format csv, header true)
@@ -62,14 +62,14 @@ update stg7 set src = '2016_Ohio.csv' where src is null;
 update stg7 set src = '2016_Pennsylvania.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2016_West_Virginia.csv' with (format csv, header true)
 update stg7 set src = '2016_West_Virginia.csv' where src is null;
-\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2020_Ohio.csv' with (format csv, header true)
-update stg7 set src = '2020_Ohio.csv' where src is null;
+\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2020_ohio.csv' with (format csv, header true)
+update stg7 set src = '2020_ohio.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2020_Pennsylvania.csv' with (format csv, header true)
 update stg7 set src = '2020_Pennsylvania.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2020_West_Virginia.csv' with (format csv, header true)
 update stg7 set src = '2020_West_Virginia.csv' where src is null;
-\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2024-ohio.csv' with (format csv, header true)
-update stg7 set src = '2024-ohio.csv' where src is null;
+\copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2024_ohio.csv' with (format csv, header true)
+update stg7 set src = '2024_ohio.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2024_Pennsylvania.csv' with (format csv, header true)
 update stg7 set src = '2024_Pennsylvania.csv' where src is null;
 \copy stg7 (state, year, county, office, party, candidate, votes) from '1NF/2024_West_Virginia.csv' with (format csv, header true)
